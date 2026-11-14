@@ -179,7 +179,7 @@ dependencies = [
 [[package]]
 name = "cmmr"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-libre/cmmr.git?branch=main#166ef88d5f49d71f3e00abc31e30ba2b1e9a4f46"
+source = "git+https://git.corbet.ch/corbet-libre/cmmr.git?branch=main#f83767ae595f201d36d7dba1ce211a77cc83e26f"
 dependencies = [
  "serde",
 ]
@@ -308,7 +308,7 @@ checksum = "8fd9f3db6f2cfef61c10613071955154ffdc9e515daebff26de4b54e35038fdd"
 [[package]]
 name = "cthl"
 version = "0.0.0"
-source = "git+https://git.corbet.ch/corbet-libre/cthl.git?branch=main#66f5925ce212cda5b88e1d50e456a0b804ae0dab"
+source = "git+https://git.corbet.ch/corbet-libre/cthl.git?branch=main#4f140596822cee6aa50c8fd80c31b9724b31328e"
 dependencies = [
  "governor",
 ]
@@ -352,7 +352,7 @@ dependencies = [
 [[package]]
 name = "cvlk"
 version = "0.1.0"
-source = "git+https://git.corbet.ch/corbet-libre/cvlk.git?branch=main#7e6ba624a91894836e0619f027df05248e374cbd"
+source = "git+https://git.corbet.ch/corbet-libre/cvlk.git?branch=main#2f14e96022f65a85c96f2db47913ea38297fdd65"
 dependencies = [
  "cmmr",
  "cthl",
