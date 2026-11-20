@@ -299,16 +299,18 @@ fn room_and_outcome_transcripts_are_distinct_and_dedicated_keys_refuse_cross_use
             .is_err()
     );
     // Relabelling the visible context cannot defeat the distinct private keys.
-    let foreign = room_issuer
-        .sign(
-            &passes::BlindRequest {
-                context: room_epoch.context().unwrap(),
-                blinded: outcome.request().blinded,
-            },
-            100,
-        )
-        .unwrap();
-    assert!(outcome.finalize(&foreign, 100).is_err());
+    // The blinded value was made for the OTHER key's modulus: the room issuer either refuses it outright (when it is not
+    // below its own modulus, about half the time) or signs it, and then the outcome request cannot finalize it.
+    let foreign = room_issuer.sign(
+        &passes::BlindRequest {
+            context: room_epoch.context().unwrap(),
+            blinded: outcome.request().blinded,
+        },
+        100,
+    );
+    if let Ok(foreign) = foreign {
+        assert!(outcome.finalize(&foreign, 100).is_err());
+    }
     let signature = room_issuer.sign(&room.request(), 100).unwrap();
     let client = room.finalize(&signature, 100).unwrap();
     let original = cmbl::Request {
