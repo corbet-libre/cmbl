@@ -126,5 +126,5 @@ export CARGO="$NIGHTLY_CARGO"
 export PATH="$NIGHTLY_BIN:$PATH"
 export RUSTUP_TOOLCHAIN=nightly
 "$NIGHTLY_CARGO" llvm-cov --version
-"$NIGHTLY_CARGO" llvm-cov --locked --branch --json --output-path coverage.json --ignore-filename-regex '/tests/'
+"$NIGHTLY_CARGO" llvm-cov --locked --features issuer --branch --json --output-path coverage.json --ignore-filename-regex '/tests/'
 python3 .github/check-coverage.py coverage.json
